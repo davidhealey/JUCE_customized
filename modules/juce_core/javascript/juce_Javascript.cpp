@@ -109,7 +109,7 @@ struct JavascriptEngine::RootObject   : public DynamicObject
         CodeLocation (const String& code) noexcept        : program (code), location (program.getCharPointer()) {}
         CodeLocation (const CodeLocation& other) noexcept : program (other.program), location (other.location) {}
 
-        void throwError (const String& message) const
+        [[noreturn]] void throwError (const String& message) const
         {
             int col = 1, line = 1;
 
